@@ -7,13 +7,10 @@ try {
       require('./_codemap'),
       require('motley-mongo')
     ],
-    // disable http server
-    '@site.mountMiddleware': function (cb) {
-      setImmediate(cb)
-    },
-    '@site.listen': function (cb) {
-      setImmediate(cb)
-    },
+    '@hooks.mount': [
+      '#db.mountCollections',
+      '#hooks.mountRecorder'
+    ]
   })
 }
 catch (err) {
@@ -26,7 +23,7 @@ function exit (err) {
   process.exit(1)
 }
 
-app.listen(function (err) {
+app.mount(function (err) {
   if (err) exit(err)
   function onExit () {
     app.close(function (err) {
