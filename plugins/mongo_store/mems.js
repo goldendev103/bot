@@ -1,19 +1,8 @@
 module.exports = function container (get, set) {
-  return get('db.createCollection')('mems', {
-    load: function (obj, opts, cb) {
-      // respond after the obj is loaded
-      cb(null, obj);
-    },
+  var get_timestamp = get('zenbot:utils.get_timestamp')
+  return get('db.createCollection')('trades', {
     save: function (obj, opts, cb) {
-      // respond before the obj is saved
-      cb(null, obj);
-    },
-    afterSave: function (obj, opts, cb) {
-      // respond after the obj is saved
-      cb(null, obj);
-    },
-    destroy: function (obj, opts, cb) {
-      // respond after the obj is destroyed
+      obj.timestamp = get_timestamp(obj.time)
       cb(null, obj)
     }
   })
