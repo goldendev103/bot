@@ -4,7 +4,6 @@ var n = require('numbro')
 
 module.exports = function container (get, set, clear) {
   function backfill (options) {
-    var command = get('commands.backfill')
     var get_products = get('utils.get_products')
     var log_trades = get('utils.log_trades')
     var rs = get('run_state')
